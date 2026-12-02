@@ -4,6 +4,7 @@
 > Temporary file. Delete after use.
 
 **Version:** 1.0 · **Status:** internal brand standard / внутрішній бренд-стандарт  
+**Draft 1.1:** adds §14 and `PSB-VERSIONING.md` (versions and releases), waiting for approval by the PSB Owner / додає §14 і `PSB-VERSIONING.md` (версії та релізи), чекає на затвердження власником PSB  
 **Applies to / Застосування:** all software under the Altumptic / thefear mark — open-source products, SaaS, CLIs, desktop/mobile binaries, edge platforms, libraries.  
 **Purpose / Мета:** one consistent bar of trust, evidence, and security language for every release.
 
@@ -113,6 +114,9 @@ Use consistently in README, product pages, and releases:
 | `LOCAL-FIRST` | Core function does not upload data to us | Core-функція не завантажує дані на наші сервери |
 | `AUDIT:NONE` / `AUDIT:PLANNED` / `AUDIT:YYYY` | Independent audit status (honest) | Стан незалежного аудиту (чесно) |
 | `DISCLOSURE:OK` | Accepts reports under Altumptic policy | Приймаємо reports за політикою Altumptic |
+
+**Version labels / Мітки версій:** `EARLY`, `BETA`, `RC`, `STABLE`, `SUPPORTED-UNTIL:YYYY-MM-DD`, `EOL`, `WITHDRAWN` are defined in §14 and `PSB-VERSIONING.md` §11.  
+**UK:** Мітки версій описані в §14 та `PSB-VERSIONING.md` §11.
 
 **Forbidden marketing / Заборонено без мітки:** “military-grade”, “unhackable”, “100% anonymous”, “AI-secured” without substance.
 
@@ -250,6 +254,8 @@ External certifications are a separate track; `AUDIT:…` labels stay honest.
 - [ ] Limits / audit status updated  
 - [ ] security.txt / disclosure contacts valid  
 - [ ] Product page / docs do not lie about version or capabilities  
+- [ ] Version identical in tag, title, file names, package metadata, `--version`, About, README and product page; channel and status word match; Stable gate ticked, or the release is clearly a pre-release (§14)  
+- [ ] Supported-versions table and end-of-life dates current; release notes list every security fix with an identifier (§14)  
 
 ---
 
@@ -268,7 +274,30 @@ External certifications are a separate track; `AUDIT:…` labels stay honest.
 | **Product lead** | Class, labels, checklist on each release |
 | **Release engineer** | Signatures, SBOM, attestations in CI |
 
-PSB changes are versioned (1.1, 1.2…). Tightening that breaks existing majors gets a grace period.
+PSB changes are versioned (1.1, 1.2…). Tightening that breaks existing majors gets a grace period. The numbering rules and the grace period are in `PSB-VERSIONING.md` §13.
+
+---
+
+## 14. Versions and releases / Версії та релізи (PSB 1.1 draft)
+
+**EN:** A version number is a claim (P3). Full rules, templates and checklists: **`PSB-VERSIONING.md`**.  
+**UK:** Номер версії це твердження (P3). Повні правила, шаблони й чеклісти: **`PSB-VERSIONING.md`**.
+
+| Topic / Тема | Rule in short / Правило коротко | Details |
+|---|---|---|
+| Numbers / Номери | SemVer 2.0.0; tags `vX.Y.Z`, `-alpha.N`, `-beta.N`, `-rc.N`; one truth, shown everywhere / SemVer 2.0.0; одна правда в усіх місцях | VERSIONING §1 |
+| Channels / Канали | Dev, Beta, RC, Stable, Early; stable users never get a pre-release / стабільні користувачі ніколи не отримують pre-release | §2 |
+| Stable gate / Гейт | Stable means artifacts verify, formats frozen, no open Critical or High, an RC soaked / Stable: артефакти перевіряються, формати заморожені, немає відкритих Critical чи High, RC пройшов випробування | §3 |
+| Process / Процес | Scope, freeze, pre-release, soak, gate, publish by CI, announce, watch 72 h / Scope, freeze, pre-release, soak, gate, публікація CI, анонс, нагляд 72 год | §4 |
+| Notes / Нотатки | Dated; every security fix named with an identifier; no silent fixes / з датою; кожне виправлення безпеки з ідентифікатором; без тихих виправлень | §5 |
+| Support / Підтримка | Latest MINOR full; previous MINOR 90 days; previous MAJOR 6 months (class A 12); severity targets / останній MINOR повна; попередній MINOR 90 днів; попередній MAJOR 6 місяців (клас A 12); цілі за серйозністю | §6 |
+| Updates / Оновлення | Signed channel, fail closed, no telemetry, rollback needs an explicit action / підписаний канал, fail closed, без телеметрії, відкат лише за явною дією | §7 |
+| Formats / Формати | Versioned, auto-migrated with backup, downgrade stated / версіоновані, автоміграція з резервною копією, пониження оголошено | §8 |
+| End of life / Кінець підтримки | Deprecate for a cycle or 90 days; EOL published; old releases stay, marked / застарівання на цикл або 90 днів; EOL оголошено; старі релізи лишаються з позначкою | §9 |
+| Withdrawal / Відкликання | Never delete or replace; withdraw with notice, advisory, replacement; key compromise procedure / не видаляти й не підміняти; відкликати з приміткою, advisory і заміною; процедура компрометації ключа | §10 |
+| Labels / Мітки | `EARLY` `BETA` `RC` `STABLE` `SUPPORTED-UNTIL` `EOL` `WITHDRAWN`, checked by CI / перевіряються CI | §11 |
+| Pages / Сторінки | Show only what is published; unreleased work is not described as shipped / лише опубліковане; незавершена робота не описується як випущена | §12 |
+| PSB versions / Версії PSB | MAJOR, MINOR, PATCH of the standard; grace period for tightening / MAJOR, MINOR, PATCH стандарту; пільговий період для посилень | §13 |
 
 ---
 
