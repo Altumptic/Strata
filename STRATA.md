@@ -1,14 +1,12 @@
-# Strata: Altumptic Product Security Baseline (PSB) — TEMP
+# Strata 1.1: Altumptic Product Security Baseline (PSB)
 
 **Name / Назва:** Strata (since 10 December 2026). The standard is called Strata, after the brand's mark; the short form is Strata (PSB). Labels (PSB-A to PSB-E, SIGNED, ATTESTED, ...) do not change.  
 **UK:** Стандарт називається Strata, за знаком бренду; коротко Strata (PSB). Мітки (PSB-A…PSB-E, SIGNED, ATTESTED, …) не змінюються.  
 **Applies to audits too / Також для аудитів:** independent audits and audits on request follow this standard (altumptic.com/audits, ALT-118). / Незалежні аудити й аудити на запит виконуються за цим стандартом.
 
-> Тимчасовий файл. Видалити після використання.  
-> Temporary file. Delete after use.
-
-**Version:** 1.0 · **Status:** internal brand standard / внутрішній бренд-стандарт  
-**Draft 1.1:** adds §14 and `PSB-VERSIONING.md` (versions and releases), waiting for approval by the PSB Owner / додає §14 і `PSB-VERSIONING.md` (версії та релізи), чекає на затвердження власником PSB  
+**Version / Версія:** 1.1 · **Status / Статус:** final, in force from 10 December 2026 / остаточна, чинна з 10 грудня 2026  
+**Documents / Документи:** this file (the core, §0 to §16) and `STRATA-VERSIONS.md` (versions and releases, §14). Public summary: https://altumptic.com/standards (ALT-65).  
+**Wording / Формулювання:** MUST, SHOULD and MAY as in RFC 2119 and RFC 8174 (§15). / MUST, SHOULD і MAY у значенні RFC 2119 та RFC 8174 (§15).  
 **Applies to / Застосування:** all software under the Altumptic / thefear mark — open-source products, SaaS, CLIs, desktop/mobile binaries, edge platforms, libraries.  
 **Purpose / Мета:** one consistent bar of trust, evidence, and security language for every release.
 
@@ -119,8 +117,8 @@ Use consistently in README, product pages, and releases:
 | `AUDIT:NONE` / `AUDIT:PLANNED` / `AUDIT:YYYY` | Independent audit status (honest) | Стан незалежного аудиту (чесно) |
 | `DISCLOSURE:OK` | Accepts reports under Altumptic policy | Приймаємо reports за політикою Altumptic |
 
-**Version labels / Мітки версій:** `EARLY`, `BETA`, `RC`, `STABLE`, `SUPPORTED-UNTIL:YYYY-MM-DD`, `EOL`, `WITHDRAWN` are defined in §14 and `PSB-VERSIONING.md` §11.  
-**UK:** Мітки версій описані в §14 та `PSB-VERSIONING.md` §11.
+**Version labels / Мітки версій:** `EARLY`, `BETA`, `RC`, `STABLE`, `SUPPORTED-UNTIL:YYYY-MM-DD`, `EOL`, `WITHDRAWN` are defined in §14 and `STRATA-VERSIONS.md` §11.  
+**UK:** Мітки версій описані в §14 та `STRATA-VERSIONS.md` §11.
 
 **Forbidden marketing / Заборонено без мітки:** “military-grade”, “unhackable”, “100% anonymous”, “AI-secured” without substance.
 
@@ -230,18 +228,23 @@ Language: plain English (and Ukrainian when needed) — no corporate fog.
 
 ---
 
-## 10. Compliance mapping / Відповідність (орієнтир)
+## 10. Strata and the general standards / Strata і загальні стандарти
 
-PSB does **not** replace ISO/SOC2; it aligns practice:
+**EN:** Strata is the lab's own bar, built from practices the industry already uses. Each part follows or borrows from the standards below. Meeting Strata is **not** a certification against any of them, and it does not replace ISO/IEC 27001 or SOC 2.
+**UK:** Strata це власна планка лабораторії, зібрана з практик, які галузь уже використовує. Кожна частина спирається на стандарти нижче. Відповідність Strata **не** є сертифікацією за жодним із них і не замінює ISO/IEC 27001 чи SOC 2.
 
-| Topic | Covered in |
+| Part of Strata / Частина Strata | General standards / Загальні стандарти |
 |---|---|
-| Crypto | §2 |
-| Access control | §4–5 |
-| Supply chain | §3, §7 |
-| Privacy | §6 |
-| IR / disclosure | §8 |
-| Logging / integrity | Where the product promises FIM/baselines |
+| Release artefacts (§3): checksums, signatures, provenance, SBOM | NIST SP 800-218 (SSDF) PS.2 and PS.3; SLSA v1.0 build track; SBOM in CycloneDX (ECMA-424) or SPDX (ISO/IEC 5962) |
+| Secure defaults, least data, fail closed (§0, §5, §6) | NIST SSDF PW.9; OWASP ASVS for web interfaces and APIs |
+| Dependencies and supply chain (§3, §7) | NIST SSDF PW.4; SLSA; OpenSSF Scorecard checks |
+| Cryptography (§2) | NIST SP 800-57 (key management) and SP 800-131A (algorithm transitions) |
+| Vulnerability disclosure and handling (§8) | ISO/IEC 29147 and ISO/IEC 30111; RFC 9116 (security.txt); NIST SSDF RV.1 to RV.3; CVSS for severity |
+| Versions, releases and support (§14, `STRATA-VERSIONS.md`) | Semantic Versioning 2.0.0; NIST SSDF PS.3; EU Cyber Resilience Act (Regulation (EU) 2024/2847): in force from 10 December 2024, reporting duties from 11 September 2026, most obligations from 11 December 2027 |
+| Governance and exceptions (§12, §13) | Practices in the spirit of ISO/IEC 27001; not a management-system certification |
+
+**EN:** Where a law applies to a product (for example the CRA for a product placed on the EU market commercially), the law prevails over any Strata rule that is weaker, such as a shorter support window.
+**UK:** Якщо до продукту застосовується закон (наприклад, CRA для продукту, який комерційно виводять на ринок ЄС), закон має перевагу над будь-яким слабшим правилом Strata, наприклад коротшим вікном підтримки.
 
 External certifications are a separate track; `AUDIT:…` labels stay honest.
 
@@ -278,14 +281,14 @@ External certifications are a separate track; `AUDIT:…` labels stay honest.
 | **Product lead** | Class, labels, checklist on each release |
 | **Release engineer** | Signatures, SBOM, attestations in CI |
 
-PSB changes are versioned (1.1, 1.2…). Tightening that breaks existing majors gets a grace period. The numbering rules and the grace period are in `PSB-VERSIONING.md` §13.
+Strata changes are versioned (1.1, 1.2…). Tightening that breaks existing majors gets a grace period. The numbering rules and the grace period are in `STRATA-VERSIONS.md` §13; every version is listed in §16.
 
 ---
 
-## 14. Versions and releases / Версії та релізи (PSB 1.1 draft)
+## 14. Versions and releases / Версії та релізи (Strata 1.1)
 
-**EN:** A version number is a claim (P3). Full rules, templates and checklists: **`PSB-VERSIONING.md`**.  
-**UK:** Номер версії це твердження (P3). Повні правила, шаблони й чеклісти: **`PSB-VERSIONING.md`**.
+**EN:** A version number is a claim (P3). Full rules, templates and checklists: **`STRATA-VERSIONS.md`**.  
+**UK:** Номер версії це твердження (P3). Повні правила, шаблони й чеклісти: **`STRATA-VERSIONS.md`**.
 
 | Topic / Тема | Rule in short / Правило коротко | Details |
 |---|---|---|
@@ -315,5 +318,26 @@ AuthZ tests per tenant · encryption ownership · admin audit trail · subproces
 
 ---
 
-*End of TEMP document. Delete `PSB-TEMP.md` when done.*  
-*Кінець тимчасового документа. Видали `PSB-TEMP.md`, коли закінчиш.*
+---
+
+## 15. Claiming Strata / Як заявляти відповідність Strata
+
+| Rule / Правило | EN | UK |
+|---|---|---|
+| The words | MUST, SHOULD and MAY are used as in RFC 2119 and RFC 8174. A MUST not met means the product may not wear the label; a SHOULD not met is a written exception (§12) with an end date. | MUST, SHOULD і MAY вживаються як у RFC 2119 та RFC 8174. Невиконаний MUST означає, що продукт не може нести мітку; невиконаний SHOULD це письмовий виняток (§12) з датою завершення. |
+| The claim | “Built to Strata 1.1, class B, self-assessed on 2026-12-10”, linked to the product's own assessment. Version, class and date are always given. | «Built to Strata 1.1, class B, self-assessed on 2026-12-10» з посиланням на власну оцінку продукту. Версія, клас і дата вказуються завжди. |
+| Self-assessed or audited | A claim is self-assessed unless an independent party checked it. Only then may it say “audited against Strata 1.1 by …”, with the report linked and `AUDIT:YYYY` set. | Заява вважається самооцінкою, якщо її не перевірила незалежна сторона. Лише тоді можна писати «audited against Strata 1.1 by …» з посиланням на звіт і міткою `AUDIT:YYYY`. |
+| Every label is checkable | Each label links to the file, test or command that proves it. A label whose proof fails is removed, not explained. | Кожна мітка веде до файлу, тесту чи команди, що її доводять. Мітка, чий доказ не підтвердився, знімається, а не пояснюється. |
+| Older versions | A product moves to a new Strata version at its next MINOR or MAJOR release; until then its claim names the version it was assessed against. | Продукт переходить на нову версію Strata з наступним MINOR чи MAJOR; доти заява називає версію, за якою його оцінено. |
+| Audits | Independent audits and audits on request use this standard and say which version and class they checked (https://altumptic.com/audits, ALT-118). | Незалежні аудити й аудити на запит виконуються за цим стандартом і вказують, яку версію й клас перевіряли. |
+
+---
+
+## 16. Versions of Strata / Версії Strata
+
+| Version | Date | Changes / Зміни |
+|---|---|---|
+| 1.0 | 11 November 2026 | First public version: principles P1 to P6, classes A to E, release artefacts, cryptography, labels (ALT-65). / Перша публічна версія. |
+| 1.1 | 10 December 2026 | Named Strata (ALT-119). Versions and releases (§14, `STRATA-VERSIONS.md`). Crosswalk to general standards (§10). Rules for claiming Strata (§15). Final, approved by the owner (ALT-122). / Назва Strata, версії й релізи, відповідність загальним стандартам, правила заявлення; остаточна. |
+
+*End of Strata 1.1. / Кінець Strata 1.1.*

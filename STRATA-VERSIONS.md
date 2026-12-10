@@ -1,10 +1,10 @@
 # Strata (Altumptic PSB): Versions and releases / Версії та релізи
 
-**PSB version:** 1.1 (draft) · **Status:** proposed addition to PSB 1.0, waiting for approval by the PSB Owner (§13 of `PSB-TEMP.md`)  
-**Статус:** запропоноване доповнення до PSB 1.0, чекає на затвердження власником PSB (§13 у `PSB-TEMP.md`)  
+**Strata version:** 1.1 · **Status:** final, in force from 10 December 2026, approved by the owner (§13 of `STRATA.md`)  
+**Статус:** остаточна, чинна з 10 грудня 2026, затверджена власником (§13 у `STRATA.md`)  
 **Applies to / Застосування:** every release of every product that carries a PSB class (A to E).  
 **Extends / Розширює:** PSB §3 Release authenticity, PSB §4.2 Safe degradation, PSB §5.2 Desktop and mobile, PSB §7 SDLC, PSB §8 Disclosure, PSB §11 Release Definition of Done, PSB §13 Ownership.  
-**Section numbers / Номери розділів:** `PSB §N` is a section of `PSB-TEMP.md`; a plain `§N` is a section of this document. / `PSB §N` це розділ `PSB-TEMP.md`; проста `§N` це розділ цього документа.
+**Section numbers / Номери розділів:** `PSB §N` is a section of `STRATA.md`; a plain `§N` is a section of this document. / `PSB §N` це розділ `STRATA.md`; проста `§N` це розділ цього документа.
 
 **Wording / Формулювання.** *must* means a release cannot carry a PSB label without it. *should* means expected; a deviation is a written exception under PSB §12 with an expiry date.  
 *must / мусить* означає: без цього реліз не може нести PSB-мітку. *should / має* означає очікувано; відхилення оформлюється письмово за PSB §12 з датою завершення.
@@ -88,7 +88,7 @@
 A release is *Stable* only if every item is true on the day it is published.  
 Реліз є *Stable*, лише якщо кожен пункт істинний у день публікації.
 
-- [ ] PSB class assigned and labels match reality (§3.3 of `PSB-TEMP.md`)
+- [ ] PSB class assigned and labels match reality (§3.3 of `STRATA.md`)
 - [ ] All PSB §3.1 artifacts exist, the signature verifies and the verify guide works on a clean machine
 - [ ] Threat model published for classes A, B and E; known limits and `AUDIT:` status published next to the features
 - [ ] Stored formats are frozen for this MAJOR, and migration is tested from the previous two MINOR versions and the last stable of the previous MAJOR
@@ -149,8 +149,8 @@ A release is *Stable* only if every item is true on the day it is published.
 
 ## 5. Release notes and changelog / Нотатки релізу й changelog
 
-**EN:** Every release has dated notes in ISO 8601 (`2026-11-18`). Sections: **Added**, **Changed**, **Fixed**, **Removed**, **Security**, **Docs**, **Known issues**, and a **Verify this release** block with copy-paste commands (§9 of `PSB-TEMP.md`).  
-**UK:** Кожен реліз має нотатки з датою в ISO 8601 (`2026-11-18`). Розділи: **Added**, **Changed**, **Fixed**, **Removed**, **Security**, **Docs**, **Known issues** та блок **Verify this release** з командами для копіювання (§9 у `PSB-TEMP.md`).
+**EN:** Every release has dated notes in ISO 8601 (`2026-11-18`). Sections: **Added**, **Changed**, **Fixed**, **Removed**, **Security**, **Docs**, **Known issues**, and a **Verify this release** block with copy-paste commands (§9 of `STRATA.md`).  
+**UK:** Кожен реліз має нотатки з датою в ISO 8601 (`2026-11-18`). Розділи: **Added**, **Changed**, **Fixed**, **Removed**, **Security**, **Docs**, **Known issues** та блок **Verify this release** з командами для копіювання (§9 у `STRATA.md`).
 
 **EN:** A **Security** line names: what was wrong, who is affected (versions, platforms, setup), the identifier (GHSA, and CVE if assigned), severity, the fixed version, whether exploitation is known, and credit to the reporter if they agree. "Security improvements" with no detail is not accepted.  
 **UK:** Рядок у **Security** називає: що було не так, кого це стосується (версії, платформи, конфігурація), ідентифікатор (GHSA, і CVE якщо присвоєно), серйозність, виправлену версію, чи відомо про експлуатацію, і подяку авторові звіту, якщо він згоден. "Покращення безпеки" без подробиць не приймаються.
@@ -292,8 +292,8 @@ A release is *Stable* only if every item is true on the day it is published.
 
 ## 11. Version labels / Мітки версій
 
-These extend the brand labels in §3.3 of `PSB-TEMP.md`.  
-Вони розширюють бренд-мітки з §3.3 у `PSB-TEMP.md`.
+These extend the brand labels in §3.3 of `STRATA.md`.  
+Вони розширюють бренд-мітки з §3.3 у `STRATA.md`.
 
 | Label | EN meaning | UK значення |
 |---|---|---|
@@ -328,8 +328,8 @@ These extend the brand labels in §3.3 of `PSB-TEMP.md`.
 | **MINOR** (1.1, 1.2) | A new requirement, label, addendum or section | Нова вимога, мітка, додаток чи розділ |
 | **PATCH** (1.1.1) | Wording, examples, typos; no change of meaning | Формулювання, приклади, друкарські помилки; сенс не змінюється |
 
-**EN:** Each release says which PSB version it targets (for example `PSB-B 1.1`). A product moves to a new PSB version at its next MINOR or MAJOR release. A tightening gets a grace period of at least 90 days or until the product's next MINOR, whichever is later (§13 of `PSB-TEMP.md`). Changes to the standard are listed with dates in a changelog of the standard, and the reason for each is recorded.  
-**UK:** Кожен реліз каже, на яку версію PSB він орієнтується (наприклад, `PSB-B 1.1`). Продукт переходить на нову версію PSB при наступному MINOR чи MAJOR. Посилення має пільговий період щонайменше 90 днів або до наступного MINOR продукту, залежно від того, що пізніше (§13 у `PSB-TEMP.md`). Зміни стандарту перелічені з датами в changelog стандарту, а причина кожної записана.
+**EN:** Each release says which PSB version it targets (for example `PSB-B 1.1`). A product moves to a new PSB version at its next MINOR or MAJOR release. A tightening gets a grace period of at least 90 days or until the product's next MINOR, whichever is later (§13 of `STRATA.md`). Changes to the standard are listed with dates in a changelog of the standard, and the reason for each is recorded.  
+**UK:** Кожен реліз каже, на яку версію PSB він орієнтується (наприклад, `PSB-B 1.1`). Продукт переходить на нову версію PSB при наступному MINOR чи MAJOR. Посилення має пільговий період щонайменше 90 днів або до наступного MINOR продукту, залежно від того, що пізніше (§13 у `STRATA.md`). Зміни стандарту перелічені з датами в changelog стандарту, а причина кожної записана.
 
 ---
 
@@ -396,4 +396,4 @@ These extend the brand labels in §3.3 of `PSB-TEMP.md`.
 
 ---
 
-*End of PSB 1.1 draft: Versions and releases. / Кінець чернетки PSB 1.1: Версії та релізи.*
+*End of Strata 1.1: Versions and releases. / Кінець чернетки PSB 1.1: Версії та релізи.*
