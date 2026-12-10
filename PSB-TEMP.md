@@ -1,4 +1,8 @@
-# Altumptic Product Security Baseline (PSB) — TEMP
+# Strata: Altumptic Product Security Baseline (PSB) — TEMP
+
+**Name / Назва:** Strata (since 10 December 2026). The standard is called Strata, after the brand's mark; the short form is Strata (PSB). Labels (PSB-A to PSB-E, SIGNED, ATTESTED, ...) do not change.  
+**UK:** Стандарт називається Strata, за знаком бренду; коротко Strata (PSB). Мітки (PSB-A…PSB-E, SIGNED, ATTESTED, …) не змінюються.  
+**Applies to audits too / Також для аудитів:** independent audits and audits on request follow this standard (altumptic.com/audits, ALT-118). / Незалежні аудити й аудити на запит виконуються за цим стандартом.
 
 > Тимчасовий файл. Видалити після використання.  
 > Temporary file. Delete after use.

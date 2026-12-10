@@ -1,4 +1,4 @@
-# Altumptic PSB: Versions and releases / Версії та релізи
+# Strata (Altumptic PSB): Versions and releases / Версії та релізи
 
 **PSB version:** 1.1 (draft) · **Status:** proposed addition to PSB 1.0, waiting for approval by the PSB Owner (§13 of `PSB-TEMP.md`)  
 **Статус:** запропоноване доповнення до PSB 1.0, чекає на затвердження власником PSB (§13 у `PSB-TEMP.md`)  
