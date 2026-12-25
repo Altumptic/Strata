@@ -1,343 +1,180 @@
-# Strata 1.1: Altumptic Product Security Baseline (PSB)
+# Strata 1.2: Altumptic Product Security Baseline (PSB)
 
-**Name / Назва:** Strata (since 10 December 2026). The standard is called Strata, after the brand's mark; the short form is Strata (PSB). Labels (PSB-A to PSB-E, SIGNED, ATTESTED, ...) do not change.  
-**UK:** Стандарт називається Strata, за знаком бренду; коротко Strata (PSB). Мітки (PSB-A…PSB-E, SIGNED, ATTESTED, …) не змінюються.  
-**Applies to audits too / Також для аудитів:** independent audits and audits on request follow this standard (altumptic.com/audits, ALT-118). / Незалежні аудити й аудити на запит виконуються за цим стандартом.
+> **EN:** **Version 1.2 · final · adopted 25 December 2026 · in force from 1 January 2027.** One unified, self-contained standard for both security and organisational structure: **45 numbered, checkable rules** across 10 domains. **Strata 1.1** ([`STRATA-1.1.md`](STRATA-1.1.md)) remains in force until **31 December 2026**. Web version: https://altumptic.com/docs/strata-1-2.
+>
+> **UK:** **Версія 1.2 · остаточна · прийнята 25 грудня 2026 · набуває чинності з 1 січня 2027.** Єдиний цілісний стандарт безпеки та максимальної організованості структури: **45 нумерованих правил із перевірками** у 10 розділах. **Strata 1.1** ([`STRATA-1.1.md`](STRATA-1.1.md)) залишається чинною до **31 грудня 2026**. Вебверсія: https://altumptic.com/docs/strata-1-2.
 
-**Version / Версія:** 1.1 · **Status / Статус:** final, in force from 10 December 2026 / остаточна, чинна з 10 грудня 2026  
-**Documents / Документи:** this file (the core, §0 to §16) and `STRATA-VERSIONS.md` (versions and releases, §14). Public summary: https://altumptic.com/standards (ALT-65).  
-**Wording / Формулювання:** MUST, SHOULD and MAY as in RFC 2119 and RFC 8174 (§15). / MUST, SHOULD і MAY у значенні RFC 2119 та RFC 8174 (§15).  
-**Applies to / Застосування:** all software under the Altumptic / thefear mark — open-source products, SaaS, CLIs, desktop/mobile binaries, edge platforms, libraries.  
-**Purpose / Мета:** one consistent bar of trust, evidence, and security language for every release.
+**Companion document / Супутній документ:** [`STRATA-VERSIONS.md`](STRATA-VERSIONS.md) (detailed release templates, support tables and withdrawal procedures).  
+**Wording / Формулювання:** `MUST`, `SHOULD` and `MAY` are used as in RFC 2119 and RFC 8174.  
+**Applies to / Застосування:** all software and services under the Altumptic / LVS mark — open-source tools, hosted SaaS, CLIs, desktop/mobile binaries, websites and audits (https://altumptic.com/audits, ALT-118).
 
 ---
 
-## 0. Non-negotiable principles / Принципи (не торгуються)
+## 0. Six non-negotiable principles / Шість принципів
 
 | # | EN | UK |
-|---|----|----|
-| P1 | **Open by default** — Cryptography, protocols, and critical paths are open or reproducible. Obscurity is not a control. | **Open by default** — Криптографія, протоколи й критичні шляхи відкриті або відтворювані. «Security through obscurity» не є контролем. |
-| P2 | **Least data** — Collect nothing the product can work without. Telemetry is opt-in or absent; user keys/secrets never leave for “analytics”. | **Least data** — Не збираємо те, без чого продукт працює. Телеметрія — opt-in або відсутня; ключі/секрети користувача ніколи не їдуть «для аналітики». |
-| P3 | **Prove, don’t claim** — Strong claims (“signed”, “via Tor”, “agentless”) need a verifiable artifact: signature, attestation, SBOM, test, or public design note. | **Prove, don’t claim** — Сильні твердження потребують артефакту: підпис, attestation, SBOM, тест, публічний design note. |
-| P4 | **Fail closed** — If a security control cannot run (Tor down, bad signature, missing secret), the operation does **not** bypass it. | **Fail closed** — Якщо контроль не може виконатися — операція **не** йде «в обхід». |
-| P5 | **Authorized scope only** — No product/feature encourages unauthorized access. Research tooling follows disclosure policy and clear scope. | **Authorized scope only** — Жоден продукт не заохочує несанкціонований доступ. Research — з політикою disclosure і чітким scope. |
-| P6 | **Name the limits** — Known limits and “not audited yet” are published next to features, not buried after launch. | **Name the limits** — Відомі обмеження й «ще не аудитовано» публікуються поруч із фічами. |
-
----
-
-## 1. Product classes / Класифікація продуктів
-
-| Class / Клас | Examples / Приклади | Level / Рівень |
 |---|---|---|
-| **A — Custody / keys** | Wallets, KMS-like clients, anything holding user keys | PSB-Full + Key Custody addendum |
-| **B — Security ops / infra** | SIEM/SOC, agentless monitoring, WAF/edge, Zero Trust | PSB-Full |
-| **C — Local-first tooling** | RE, analyzers, offline tools with no account | PSB-Core + Supply chain |
-| **D — Content / marketing / docs** | Sites, docs, status pages | PSB-Lite |
-| **E — Accounted SaaS** | Paid dashboards, multi-tenant | PSB-Full + Tenant Isolation addendum |
+| **P1** | **Open by default** — Cryptography, protocols and critical paths are open or reproducible. Obscurity is not a control. | **Відкрито за замовчуванням** — Криптографія, протоколи й критичні шляхи відкриті або відтворювані. |
+| **P2** | **Least data** — Collect nothing the product can work without. Telemetry is opt-in or absent; keys and secrets never leave for analytics. | **Мінімум даних** — Без телеметрії за замовчуванням; ключі й секрети ніколи не йдуть для аналітики. |
+| **P3** | **Prove, don't claim** — Every strong claim needs a verifiable artefact: signature, attestation, SBOM, test or public design note. | **Доводь, а не заявляй** — Сильне твердження потребує артефакту: підпису, атестації, SBOM, тесту чи нотатки. |
+| **P4** | **Fail closed** — If a security control cannot run (Tor down, bad signature, missing secret), the action stops instead of going around it. | **Fail closed** — Якщо захист не працює, дія зупиняється, а не йде в обхід. |
+| **P5** | **Authorised scope only** — No product or feature encourages unauthorised access. Research follows the disclosure policy and clear scope. | **Лише дозволений обсяг** — Жодної допомоги несанкціонованому доступу; дослідження за політикою розкриття. |
+| **P6** | **Name the limits** — Known limits and “not audited yet” sit next to the features, not buried after launch. | **Називай межі** — Відомі обмеження й «не аудитовано» стоять поруч із функціями. |
 
-**UK:** Кожен продукт отримує клас при старті; від нього залежить мінімальний набір контролів.  
-**EN:** Every product is assigned a class at kickoff; that class sets the minimum control set.
+## 1. Product classes / Класи продуктів
 
----
-
-## 2. Cryptography & data protection / Криптографія й захист даних
-
-### 2.1 Allowed algorithms / Дозволений набір (2026+)
-
-| Purpose / Призначення | Allowed / Дозволено | Forbidden / Заборонено |
+| Class | Meaning (EN) | Altumptic examples |
 |---|---|---|
-| Symmetric | **AES-256-GCM** or **ChaCha20-Poly1305** | AES-ECB, AES-CBC without HMAC, RC4, 3DES |
-| Hash | **SHA-256 / SHA-512**, **BLAKE2/3** where appropriate | MD5, SHA-1 for security |
-| KDF | **Argon2id** (preferred) or **scrypt**; HKDF-SHA256 for derivation | Weak PBKDF2 as sole password protection |
-| Signatures / asymmetric | **Ed25519**, **X25519**; ECDSA P-256 only with justification | RSA &lt; 2048, DSA |
-| Post-quantum (roadmap) | NIST PQC (ML-KEM / ML-DSA) as extra layer or migration plan | Vague “pseudo-PQC” |
-| TLS | **TLS 1.3** (min 1.2 with modern suites) | SSL, TLS 1.0/1.1 |
-
-**Brand rule / Правило бренду:** public design notes name concrete primitives — never “military-grade encryption”.  
-У публічних design notes називаємо конкретні примітиви, не «військове шифрування».
-
-### 2.2 Keys & secrets / Ключі й секрети
-
-- **EN:** User keys stay on-device or in controlled HSM/KMS; never in logs, crash dumps, analytics, or cleartext support tickets.  
-  **UK:** Ключі користувача — на пристрої / у HSM/KMS; ніколи в логах, dumps, analytics, support у відкритому вигляді.
-- **EN:** Service secrets in a secret store / scoped env; rotation documented.  
-  **UK:** Секрети сервісу — secret store / env з мінімальним scope; ротація задокументована.
-- **EN:** Class A: sensitive buffers zeroed after use where the stack allows.  
-  **UK:** Клас A: чутливі буфери зануляються після використання.
-- **EN:** Backup/export encrypted; recovery path documented and tested.  
-  **UK:** Backup/export шифрований; recovery path описаний і протестований.
-
-### 2.3 Data at rest / in transit / Дані в спокої / у русі
-
-| EN | UK |
-|----|----|
-| **At rest:** encrypt by default for vaults, PII DBs, SaaS volumes. | **At rest:** шифрування за замовчуванням для vaults, БД з PII, томів SaaS. |
-| **In transit:** TLS everywhere; Class A may require **Tor (or equivalent) with fail-closed**. | **In transit:** TLS всюди; для класу A — опція/дефолт **Tor або fail-closed tunnel**. |
-| **Kill-switch:** if “protected channel only” is on, clearnet is **blocked**, not a fallback. | **Kill-switch:** plaintext/clearnet **блокується**, не «fallback». |
+| **A** | Custody / keys — wallets and anything holding user keys | Noro |
+| **B** | Security ops / infrastructure — SOC consoles, monitoring, edge | Glinko |
+| **C** | Local-first tooling — reversing, analysers, offline tools with no account | Terrako |
+| **D** | Content / docs / websites — static sites, docs, standards | altumptic.com |
+| **E** | Accounted SaaS — hosted dashboards, multi-tenant services | Skytropic |
 
 ---
 
-## 3. Release authenticity / Автентичність релізів
+## 2. Unified structure and organisation / Єдина структура та організація (`ORG`)
 
-### 3.1 Required artifacts per release (classes A–C, E)
+Every product, repository, document and release belongs to one clear structure anchored in the parent website (`altumptic.com`) and the parent GitHub organisation (`github.com/Altumptic`).
 
-| Artifact / Артефакт | Requirement / Вимога |
+| ID | Level | Classes | Requirement | How to check |
+|---|---|---|---|---|
+| **ORG-1** `[NEW]` | MUST | All | Every product belongs to one parent organisation (`github.com/Altumptic`), is indexed on the parent website (`altumptic.com`) with a permanent `ALT-NN` identifier, uses one canonical name everywhere, and lists official channels only on the parent site. | Open the product page on `altumptic.com`, verify its `ALT-NN` entry in `/research` or `/sitemap`, and confirm its repository sits under `github.com/Altumptic`. |
+| **ORG-2** `[NEW]` | MUST | A, B, C and E | Every open product repository uses the same standard file layout (`README.md`, `SECURITY.md`, `CHANGELOG.md`, licence, verify guide, and `docs/PSB.md` or `docs/compliance/`) so every claim and proof lives in a predictable place. | Open the repository root and confirm each file exists and links to the current release. |
+| **ORG-3** `[NEW]` | MUST | All | One source of truth: the git tag drives version numbers everywhere; data, config and API formats carry explicit version numbers and migrate automatically with a backup first; pages, READMEs and release notes never contradict one another. | Compare the latest git tag, release page, `--version`/About output, README and `altumptic.com` product page. |
+| **ORG-4** `[NEW]` | MUST | All | Unified operations: one release Definition of Done, one vulnerability entry point (`security@altumptic.com` + `/.well-known/security.txt`), one written exception rule with hard expiry dates (`DOC-4`), and one continuity map anchored in the parent website and parent GitHub organisation. | Verify `SECURITY.md` points to `altumptic.com/security`, `/.well-known/security.txt` is valid, and `altumptic.com/security#continuity` is current. |
+
+## 3. Releases / Релізи (`REL`)
+
+| ID | Level | Classes | Requirement | How to check |
+|---|---|---|---|---|
+| **REL-1** | MUST | A, B, C and E | Every program and archive we publish is on a list of checksums, and that list is signed. | Next to the downloaded file run `sha256sum -c SHA256SUMS --ignore-missing`, then the signature command on the product's verify page. Noro's list has the version in its name. The public key or signer identity is at a fixed address. |
+| **REL-2** | MUST | A, B, C, and E for downloads | Every download carries a record of which code and which build produced it, wherever the platform allows it. | Run `gh attestation verify <file> --repo <owner/repo> --format json` and read `sourceRepositoryDigest`: it is the commit the file was built from. |
+| **REL-3** | MUST | A, B, C, and E for downloads | Every release includes a list of the software inside it (an SBOM). | Open the CycloneDX or SPDX file attached to the release, or scan it with `grype sbom:<file>`. |
+| **REL-4** | MUST | A, B, C and E | Versions follow Semantic Versioning, a version has one number everywhere, and a beta is never offered to people on a stable version. | Compare the tag, file names, `--version` or About screen, README and product page. The build fails if they differ, every release has a date, and on GitHub a beta is marked Pre-release and never Latest. |
+| **REL-5** | MUST | A, B, C and E | “Stable” means the files verify, data formats are frozen and migration-tested, no Critical or High issue is open, and a release candidate was public first (at least 14 days major, 7 minor, 24 hours patch). **Urgent release exception:** an urgent security fix or a critical data-loss/outage fix may ship without a pre-release or soak window if the release notes explicitly state why it skipped pre-release, list what was tested instead, and all release artefacts (`REL-1` to `REL-3`) still verify. | Compare the dates of the last release candidate and the stable release (14 d major / 7 d minor / 24 h patch). If shipped without a pre-release, check that the release notes carry the urgent reason, substitute tests, and verified checksums/signature/attestation/SBOM. |
+| **REL-6** | MUST | A, B, C, and E for downloads | Releases are built and signed by an automatic build that anyone can read, from a signed tag, never uploaded by hand. | Open the workflow run behind the release. In a clone, run `git -c gpg.ssh.allowedSignersFile=<key file> tag -v <tag>`. For Noro the key file is `keys/allowed_signers` in the repository. |
+| **REL-7** | MUST | A, B, C and E | A published release is never changed or deleted; a bad one is withdrawn with a notice, the reason and its replacement. | Compare the changelog with the release page: every published version is still there. A number that was skipped is explained in the changelog. |
+| **REL-8** `[NEW]` | MUST | A, B, C, and E for downloads | The platform locks each new release, so nobody can swap its files or move its tag, including us. | The release page on GitHub says Immutable, and `gh release verify <tag> --repo <owner/repo>` passes (GitHub CLI 2.81 or later). |
+| **REL-9** `[NEW]` | MUST | A, B, C, and E for downloads | The release build runs apart from outside code: no shared cache, no code from strangers' pull requests, and no more rights than each job needs. | Read the jobs that build a release: none restores a cache, `pull_request_target` never runs outside code, and only the signing and publishing jobs have write rights or `id-token: write`. |
+
+## 4. Accounts and dependencies / Акаунти й залежності (`SUP`, `DEP`)
+
+| ID | Level | Classes | Requirement | How to check |
+|---|---|---|---|---|
+| **SUP-1** | MUST | A, B and C | Release builds sign in with keys that expire when the job ends, not with stored ones, wherever the platform allows it. | The workflow uses `id-token: write` (OIDC, trusted publishing). Any stored key that remains, such as a Windows or Android signing key, is named in the product's assessment with the reason. |
+| **SUP-2** | SHOULD | All | A second person reviews security changes; while there is only one maintainer, the product says so. | The product's assessment says how many people review changes, and each change in an open repository is a pull request with its checks visible. |
+| **SUP-3** `[NEW]` | MUST | All | Every account that can ship code, publish a page or change our domain signs in with a passkey or a hardware key, and so does the mailbox that can reset them. | Open [altumptic.com/security#accounts](https://altumptic.com/security#accounts): a dated table names each kind of account, how it signs in and what fallback is left on. An outsider cannot test this directly, so the table says it is the owner's word. |
+| **DEP-1** | MUST | All | Dependencies are pinned to exact versions and checked for known flaws in every build, and a Critical flaw stops the release. | Open the lock file and the audit step in the build. Outside build actions are pinned to a full commit, and accepted advisories are listed with an end date. Closed products and this website quote these settings in their assessment. |
+| **DEP-2** `[NEW]` | MUST | All | New versions of dependencies wait seven days before we use them, unless they fix a security flaw, and install scripts stay off unless we listed them, wherever the package manager can do that. | Look for `min-release-age=7` in `.npmrc` (npm 11.10 or later) or a 7-day `cooldown` in `dependabot.yml`, and for `allowScripts` in `package.json` (npm 11.16 or later) or `npm ci --ignore-scripts` in the build. |
+
+## 5. Cryptography / Криптографія (`CRY`)
+
+| ID | Level | Classes | Requirement | How to check |
+|---|---|---|---|---|
+| **CRY-1** | MUST | All | Only algorithms on the Strata list are used, except where an outside system such as a blockchain demands another, and the product names each of those. Connections use TLS 1.3, or 1.2 at the very least. | Compare the product's cryptography table with the list below. For a site, run `openssl s_client -tls1_1 -cipher 'DEFAULT@SECLEVEL=0' -connect altumptic.com:443`: it must end with the alert “protocol version”. |
+| **CRY-2** `[NEW]` | MUST | D and E | Our websites and hosted services use a key exchange designed to resist quantum computers too, with every browser that supports it. | Open `altumptic.com/cdn-cgi/trace` in a current browser and look for `kex=X25519MLKEM768`. This shows the connection from you to Cloudflare, our host. |
+| **CRY-3** `[NEW]` | MUST | A, B, C and E | Each product lists where it depends on RSA or elliptic curves, and what has to happen before each one is replaced. | The cryptography table in the product's security notes has a post-quantum column with no empty rows. Where someone else must move first, such as a blockchain, it says who. |
+
+| Purpose | Allowed | Not allowed |
+|---|---|---|
+| Key exchange | X25519MLKEM768 (preferred), X25519; P-256 only with a reason | RSA key transport, static Diffie-Hellman |
+| Signatures | Ed25519; ML-DSA; SLH-DSA; ECDSA P-256, or RSA of 2048 bits or more, only with a reason | RSA under 2048 bits, DSA |
+| Encryption | AES-256-GCM, ChaCha20-Poly1305 | AES-ECB, CBC without HMAC, RC4, 3DES |
+| Hash | SHA-256, SHA-512, BLAKE2/3 | MD5 and SHA-1 for security |
+| Passwords and keys | Argon2id (preferred), scrypt, HKDF-SHA256 | Weak PBKDF2 as the only password protection |
+| Transport | TLS 1.3 (1.2 at minimum, modern suites) | SSL, TLS 1.0 and 1.1 |
+
+## 6. Hardened surfaces, architecture and backups / Поверхні, архітектура й резервні копії (`ARC`)
+
+| ID | Level | Classes | Requirement | How to check |
+|---|---|---|---|---|
+| **ARC-1** | MUST | D and E | Web interfaces enforce strict CSP (no `eval`, no unverified remote scripts), HSTS, clickjacking protection (`X-Frame-Options: DENY` / `frame-ancestors 'none'`), and hardened cookies (`Secure; HttpOnly; SameSite`) where cookies exist. | Run `curl -sI https://altumptic.com/` (or the service URL) and inspect security headers. |
+| **ARC-2** | MUST | B and E | Network APIs use short-lived or scoped tokens, rate limiting on authentication and public endpoints, and versioned routes with at least a 90-day migration window for breaking security changes (shorter only when the old behaviour is itself the vulnerability). | Test an unauthenticated call (must return 401/403), inspect rate-limit behaviour and API version docs. |
+| **ARC-3** | MUST | A, B, C and E | Trust boundaries are documented; signing/crypto paths are separated from network paths; sensitive data is encrypted at rest; migrations write a backup first and state whether downgrade is supported. | Open the product's trust-boundary note and migration/backup tests named in its assessment. |
+
+## 7. Your data and how the product behaves / Дані та поведінка продукту (`DAT`, `DES`)
+
+| ID | Level | Classes | Requirement | How to check |
+|---|---|---|---|---|
+| **DAT-1** | MUST | All | The product keeps only what it needs, sends no usage data unless you agree, never sends keys or secrets for analytics, and lets you erase what it stores. | The docs list what is stored, which permissions are asked and every server contacted. Watch the network on a fresh install, and use the erase option. |
+| **DES-1** | MUST | All | If a protection cannot run, the action it protects stops instead of going ahead without it. | Run the tests the assessment names, for example: Tor is down, an update has a bad signature, a password or key is missing. |
+| **DES-2** | MUST | A | Your keys are made on your device and leave it only when you back them up yourself, never through a log or a crash report. | Read the key section of the wallet's security notes and run the tests it names. |
+| **DES-3** | MUST | E | One customer can never read or change another customer's data. | Create two accounts of your own and try to open one's data from the other. The [disclosure policy](https://altumptic.com/security) allows this test. |
+| **DES-4** | MUST | All | No product or feature encourages getting into systems without permission. | The docs state what the product is for and what it will not do. Research follows the scope and disclosure rules on the [security page](https://altumptic.com/security). |
+| **DES-5** | MUST | A, B, C and E | An update is installed only after its signature has been checked, and a stable release is never a debug build. | Run the update tests the assessment names: an unsigned file and a file signed by someone else are both refused. A product with no automatic update says so. |
+| **DES-6** | MUST | A, B, C and E | Files, addresses and network answers from outside are treated as hostile, and tests prove that broken ones are refused. | Open the tests named in the assessment and run them. |
+
+## 8. AI features / Функції ШІ (`AI`)
+
+| ID | Level | Classes | Requirement | How to check |
+|---|---|---|---|---|
+| **AI-1** `[NEW]` | MUST | A, B, C and E, where a product has AI | An AI feature is off until you turn it on, and changes your files or systems only after you say yes. | On a fresh install the feature is off and the settings say what it sends and to whom. A named test hides an instruction in a file and shows that nothing changes. |
+| **AI-2** `[NEW]` | MUST | B, C and E, where a product has an MCP server | An MCP server lists every tool it offers. One that is reachable over a network accepts only keys made for it, each with the fewest rights it needs. | Compare the tool list in the docs with the server's own `tools/list` answer. A hosted server must answer 401 to a request with no key or with a made-up one; never send it a real key from another service. |
+
+## 9. When something is wrong / Коли щось іде не так (`VUL`)
+
+| ID | Level | Classes | Requirement | How to check |
+|---|---|---|---|---|
+| **VUL-1** | MUST | All | Anyone can report a flaw in private, and we acknowledge receipt within 72 hours (target; up to 3 business days on weekends and public holidays, and within 24 hours when active exploitation is reported). | Open [security.txt](https://altumptic.com/.well-known/security.txt) and [altumptic.com/security#promise-title](https://altumptic.com/security#promise-title): it has a contact, a PGP key, a policy link and an Expires date that has not passed. |
+| **VUL-2** | SHOULD | All | A Critical flaw gets a notice within 72 hours and a fix within 7 days; a High one within 7 and 30 days; a Medium one a fix within 90 days. | Compare the report, notice and fix dates in the advisory. These are targets, and a missed one is stated in the release notes. |
+| **VUL-3** | MUST | All | No security fix is silent: the notes give the flaw's identifier, who is affected and the version that fixes it, on a line of its own. | Read the security lines in the release notes and match them to the published advisories. |
+| **VUL-4** | MUST | A, B, C and E | Each product says which versions still get fixes, with real end dates. | Open the table in `SECURITY.md` and on the product page: at least 90 days for the previous minor version, 6 months for the previous major, 12 months for class A. Betas, and early versions numbered 0.y.z, get fixes only in the newest release. |
+| **VUL-5** `[NEW]` | MUST | All | If attackers already use a flaw in our product, we publish a warning and what to do about it within 24 hours of learning it, details within 72 hours and a full account within 14 days of the fix. | The warning is on the product page and in the repository's advisories. It carries four dates to compare: when we learned, when we warned, when it was fixed and when the full account appeared. The first is our word. |
+
+## 10. Continuity / Безперервність (`CON`)
+
+| ID | Level | Classes | Requirement | How to check |
+|---|---|---|---|---|
+| **CON-1** `[NEW]` | MUST | All | A public page anchored in the parent website and parent GitHub organisation says whether someone can take over if the maintainer is gone, what they could reach, and what you should do meanwhile. | Open [altumptic.com/security#continuity](https://altumptic.com/security#continuity): it says there is a successor, or plainly that there is none yet, links the parent GitHub organisation (`github.com/Altumptic`), and was reviewed within the last year. |
+| **CON-2** `[NEW]` | MUST | A, B, C and E | An open product can be built and used without the lab, and a hosted one lets you take your data with you. | Follow the build steps on a clean computer. For a hosted service, press Export and open the file. |
+
+## 11. Claims, exceptions and evidence / Заяви, винятки та докази (`DOC`)
+
+| ID | Level | Classes | Requirement | How to check |
+|---|---|---|---|---|
+| **DOC-1** | MUST | All | The cryptography, the protocols and the critical parts are open to read or can be rebuilt, and a closed service says which parts are closed. Secrecy never counts as protection. | Open the public repository and its licence. For a closed service, the product page lists the closed parts and the design notes say how data is protected. |
+| **DOC-2** | MUST | All | Known limits, including “not audited yet”, stand next to the features from the first release. | The product page has a known-limits list and an AUDIT label; classes A, B and E also link a threat model. |
+| **DOC-3** | MUST | A, B, C and E | A label appears only after its proof has passed, links to the file, test or command behind it, and is removed when the proof fails. | Click any label on the README or product page and run what it points to. |
+| **DOC-4** | MUST | A, B, C and E | A claim to Strata names the version, class, date and reviewer (e.g. “Built to Strata 1.2, class B, self-assessed on 2027-01-01”). A missed `SHOULD` requires a written exception with an expiry date. A temporary exception to a `MUST` is allowed only in writing in the product's assessment with four items — rule ID, reason, compensating control, and hard expiry date (maximum 90 days, no silent renewal) — and is **never** allowed for core non-negotiables (`DES-1`, `DES-2`, `DES-4`, `VUL-3`, `DOC-5`). An expired exception automatically withdraws the claim. | Open the assessment behind the claim: “audited” needs a linked independent report, and every exception shows its four fields and an expiry date that has not passed. |
+| **DOC-5** | MUST | All | Our pages never describe unreleased work as finished, name the exact algorithms, and never say “military-grade”, “unhackable” or “100% anonymous”. | Search the site and the README for those words and for “AI-secured”: they appear only where we list them as forbidden. Compare the feature list with the latest release notes. |
+
+---
+
+## 12. Open gaps before 1 January 2027 / Відкриті прогалини до 1 січня 2027
+
+Status as of **25 December 2026** (three items from the draft — `VUL-1`, `SUP-3` and `CON-1` — are now closed on [altumptic.com/security](https://altumptic.com/security)):
+
+- No release of Noro, Glinko or Terrako is locked as Immutable on GitHub yet (`REL-8`). Glinko's release build still restores a shared cache, and in Noro the compile jobs still share write rights with release publishing (`REL-9`).
+- Release tags of Glinko and Terrako are not signed (`REL-6`).
+- Past releases before 1.2 (Glinko 3.10.0, Noro 4.10.0–4.10.2) shipped without full RC soak windows (`REL-5`); future non-urgent releases from 1 January 2027 follow `REL-5`.
+- Noro, Glinko and Terrako do not enforce a 7-day dependency cooldown yet (`DEP-2`).
+- No product has published its post-quantum RSA/ECC inventory column yet (`CRY-3`).
+- Skytropic has no assessment yet, and its CLI package (`skytropic.space/cli/skytropic.tgz`) must be fixed to ship a versioned filename and signed `SHA256SUMS` before claiming Strata 1.2 (`REL-1`, `REL-4`, `ORG-2`).
+
+## 13. What it builds on / На що спирається
+
+Strata borrows from standards everyone already checks against. Meeting it is not a certification against any of them.
+
+| Part | Source |
 |---|---|
-| **Checksums** | `SHA256SUMS` for all binaries/archives |
-| **Signed checksums** | Detached sig: **minisign** and/or **Sigstore/cosign** and/or **GPG** (Ed25519). Public key at a stable URL |
-| **Provenance** | GitHub **Attestations** / SLSA where the platform allows (`gh attestation verify`) |
-| **SBOM** | CycloneDX or SPDX attached to the release |
-| **Release notes** | Security-relevant changes called out explicitly |
+| Releases and builds | NIST SSDF (SP 800-218) 1.1; SLSA 1.2; the 2026 Minimum Elements for an SBOM; GitHub immutable releases |
+| Accounts and dependencies | OpenSSF OSPS Baseline v2026.08.28; NIST SP 800-63B-4 on phishing-resistant sign-in; npm and Dependabot settings for release age |
+| Cryptography | FIPS 203, 204 and 205; NIST IR 8547, final since 27 October 2026; RFC 10024 (X25519MLKEM768 in TLS 1.3) |
+| Web, API and architecture | OWASP ASVS; NIST SSDF PW.9; strict CSP/HSTS/cookie hardening |
+| AI features | OWASP Top 10 for LLM Applications 2026 and for Agentic Applications 2026; the MCP specification of 28 July 2026 and its security best practices |
+| Flaws and continuity | ISO/IEC 29147 and 30111; RFC 9116; EU Cyber Resilience Act Article 14 reporting clocks; OpenSSF Best Practices `access_continuity` |
 
-### 3.2 Platform code signing / Підписи коду платформи
+## 14. Brand labels / Бренд-мітки
 
-| Platform | Minimum / Мінімум |
-|---|---|
-| Windows | Authenticode when shipping .exe/.msi; else “unsigned + verify via SHA256+sig” stated clearly |
-| Android | APK/AAB signed; fingerprint in docs |
-| Linux AppImage/bin | SHA256 + minisign/cosign |
-| Containers | cosign-signed image; digest pinned in deploy docs |
-| npm/crates/pip | 2FA publish; provenance; no force-publish without review |
+`PSB-A`–`PSB-E`, `SIGNED`, `ATTESTED`, `SBOM`, `NO-TELEMETRY`, `OPT-IN-TELEMETRY`, `TOR-CAPABLE`, `TOR-DEFAULT`, `FAIL-CLOSED`, `LOCAL-FIRST`, `AUDIT:NONE` / `AUDIT:PLANNED` / `AUDIT:YYYY`, `DISCLOSURE:OK`, plus version labels `EARLY`, `BETA`, `RC`, `STABLE`, `SUPPORTED-UNTIL:YYYY-MM-DD`, `EOL`, `WITHDRAWN` (see [`STRATA-VERSIONS.md`](STRATA-VERSIONS.md) §11).
 
-### 3.3 Brand labels / Бренд-мітки
+## 15. Versions of Strata / Версії Strata
 
-Use consistently in README, product pages, and releases:
-
-| Label | EN meaning | UK значення |
+| Version | Date | Status & changes |
 |---|---|---|
-| `PSB-A` / `PSB-B` / … | Product class from this doc | Клас продукту з цього документа |
-| `SIGNED` | Verifiable signature + published key | Перевірюваний підпис + опублікований ключ |
-| `ATTESTED` | Build attestation / provenance present | Є build attestation / provenance |
-| `SBOM` | SBOM attached to release | SBOM додано до релізу |
-| `NO-TELEMETRY` | No outbound analytics by default | Немає outbound analytics за замовчуванням |
-| `OPT-IN-TELEMETRY` | Telemetry only after explicit consent | Телеметрія лише після явної згоди |
-| `TOR-CAPABLE` / `TOR-DEFAULT` | Tor support; default-on called out separately | Підтримка Tor; default on — окремо |
-| `FAIL-CLOSED` | Kill-switch / no clearnet fallback | Kill-switch / без clearnet fallback |
-| `LOCAL-FIRST` | Core function does not upload data to us | Core-функція не завантажує дані на наші сервери |
-| `AUDIT:NONE` / `AUDIT:PLANNED` / `AUDIT:YYYY` | Independent audit status (honest) | Стан незалежного аудиту (чесно) |
-| `DISCLOSURE:OK` | Accepts reports under Altumptic policy | Приймаємо reports за політикою Altumptic |
-
-**Version labels / Мітки версій:** `EARLY`, `BETA`, `RC`, `STABLE`, `SUPPORTED-UNTIL:YYYY-MM-DD`, `EOL`, `WITHDRAWN` are defined in §14 and `STRATA-VERSIONS.md` §11.  
-**UK:** Мітки версій описані в §14 та `STRATA-VERSIONS.md` §11.
-
-**Forbidden marketing / Заборонено без мітки:** “military-grade”, “unhackable”, “100% anonymous”, “AI-secured” without substance.
-
----
-
-## 4. Architecture & reliability / Архітектура й надійність
-
-### 4.1 Trust boundaries
-
-- **EN:** Every product has a trust-boundary diagram (at least in a design note): trusted vs untrusted, where keys live, where the network starts.  
-  **UK:** Діаграма trust boundaries: що trusted/untrusted, де ключі, де мережа.
-- **EN:** Network layer and crypto/vault layer are separated (signing path ≠ network path).  
-  **UK:** Мережевий шар і vault/crypto шар розділені.
-- **EN:** Agentless/ops: least privilege on targets; nothing persistent on the host without explicit need.  
-  **UK:** Agentless/ops: мінімум прав; нічого постійного на хості без явної потреби.
-
-### 4.2 Safe degradation / Безпечна деградація
-
-| EN | UK |
-|----|----|
-| Fail closed (P4) | Fail closed (P4) |
-| Idempotent deploys; stable verify URLs and signing keys | Оновлення не ламають verify-path |
-| Versioned crypto/DB formats; migration tool if needed | Версіоновані формати; tool міграції |
-| Honest public status on incidents | Публічний статус при інцидентах |
-| Reproducible / hermetic CI where feasible (A–B) | Reproducible builds де можливо (A–B) |
-
-### 4.3 Multi-tenant SaaS (class E)
-
-- **EN:** Tenant isolation at authZ, not only UI. No shared secrets across tenants in logs/storage. Admin impersonation audited and time-boxed. Per-tenant or envelope encryption with clear ownership.  
-- **UK:** Ізоляція tenant на authZ. Немає shared secrets у логах. Impersonation — аудитований, time-boxed. Per-tenant / envelope encryption з чітким ownership.
-
-### 4.4 Edge / WAF / CDN
-
-- **EN:** Open cryptography; no proprietary traffic-crypto black box. Default-deny management plane; MFA/WebAuthn for admins. Access logs with retention; no full secrets in cleartext.  
-- **UK:** Відкрита криптографія; default-deny management; MFA/WebAuthn; логи з retention без секретів у cleartext.
-
----
-
-## 5. Hardened surfaces / Hardened-поверхня
-
-### 5.1 Web / SaaS UI
-
-- CSP with default-deny spirit (hashes/nonces over unsafe-inline).  
-- Trusted Types where the stack allows.  
-- HSTS, `X-Frame-Options: DENY` / `frame-ancestors 'none'`, COOP/COEP per threat model.  
-- Cookies: `Secure; HttpOnly; SameSite` as appropriate.  
-- No `eval` / remote code from CDN without SRI.
-
-### 5.2 Desktop / mobile
-
-- Minimal OS permissions; each explained in docs.  
-- Auto-update only from a signed channel; verify before apply.  
-- Debug/backdoor builds never on stable channels.
-
-### 5.3 API
-
-- Short-lived tokens / mTLS / scoped keys.  
-- Rate limits + basic anomaly controls on auth endpoints.  
-- Versioned APIs; breaking security changes with a migration window.
-
----
-
-## 6. Privacy / Приватність
-
-| EN | UK |
-|----|----|
-| Data inventory: what, why, TTL | Інвентар даних: що, навіщо, TTL |
-| No silent PII/KYC — only if the product requires it, said on day one | Немає тихого PII/KYC — лише якщо продукт вимагає, сказано одразу |
-| Export/delete path for accounted products | Шлях export/delete для акаунтних продуктів |
-| Subprocessor list; no default analytics SDKs in classes A/C | Список субпроцесорів; без analytics SDK за замовчуванням у A/C |
-| Jurisdiction stated for EU-facing SaaS | Для EU SaaS — де лежать дані |
-
----
-
-## 7. Secure development lifecycle / SDLC (мінімум)
-
-1. **Threat model** (1–2 pages) before public launch of class A/B/E.  
-2. **Dependency policy:** pin versions; audit in CI; critical CVEs block release.  
-3. **CI secrets:** OIDC / short-lived; no long-lived tokens in the repo.  
-4. **Review:** security-sensitive diffs need a second pair of eyes (or recorded founder sign-off).  
-5. **Tests:** negative tests for fail-closed, authZ, untrusted input parsing.  
-6. **Release checklist:** §3 artifacts + labels + security.txt / disclosure contacts.
-
----
-
-## 8. Vulnerability disclosure / Розкриття вразливостей
-
-- Policy: **https://altumptic.com/security** + `/.well-known/security.txt`.  
-- Contact: designated security email; PGP key kept current if published.  
-- Internal targets: ack within **72h**, severity triage, public fix/mitigation timeline for critical issues in shipped products.  
-- Safe harbor for good-faith research within policy.  
-- Coordinate via GitHub Security Advisories for OSS.
-
----
-
-## 9. Public evidence pack / Публічні докази
-
-| Doc | EN | UK |
-|-----|----|----|
-| Security design notes | Trust model, crypto, network, known limits | Trust model, crypto, мережа, відомі межі |
-| Verify guide | Copy-paste verify commands | Команди перевірки підпису/attestation/SBOM |
-| Threat / non-goals | What the product does **not** protect | Чого продукт **не** захищає |
-| Changelog security | Dedicated lines in releases | Окремі рядки в релізах |
-
-Language: plain English (and Ukrainian when needed) — no corporate fog.  
-Мова: plain English (і за потреби українська) — без corporate fog.
-
----
-
-## 10. Strata and the general standards / Strata і загальні стандарти
-
-**EN:** Strata is the lab's own bar, built from practices the industry already uses. Each part follows or borrows from the standards below. Meeting Strata is **not** a certification against any of them, and it does not replace ISO/IEC 27001 or SOC 2.
-**UK:** Strata це власна планка лабораторії, зібрана з практик, які галузь уже використовує. Кожна частина спирається на стандарти нижче. Відповідність Strata **не** є сертифікацією за жодним із них і не замінює ISO/IEC 27001 чи SOC 2.
-
-| Part of Strata / Частина Strata | General standards / Загальні стандарти |
-|---|---|
-| Release artefacts (§3): checksums, signatures, provenance, SBOM | NIST SP 800-218 (SSDF) PS.2 and PS.3; SLSA v1.0 build track; SBOM in CycloneDX (ECMA-424) or SPDX (ISO/IEC 5962) |
-| Secure defaults, least data, fail closed (§0, §5, §6) | NIST SSDF PW.9; OWASP ASVS for web interfaces and APIs |
-| Dependencies and supply chain (§3, §7) | NIST SSDF PW.4; SLSA; OpenSSF Scorecard checks |
-| Cryptography (§2) | NIST SP 800-57 (key management) and SP 800-131A (algorithm transitions) |
-| Vulnerability disclosure and handling (§8) | ISO/IEC 29147 and ISO/IEC 30111; RFC 9116 (security.txt); NIST SSDF RV.1 to RV.3; CVSS for severity |
-| Versions, releases and support (§14, `STRATA-VERSIONS.md`) | Semantic Versioning 2.0.0; NIST SSDF PS.3; EU Cyber Resilience Act (Regulation (EU) 2024/2847): in force from 10 December 2024, reporting duties from 11 September 2026, most obligations from 11 December 2027 |
-| Governance and exceptions (§12, §13) | Practices in the spirit of ISO/IEC 27001; not a management-system certification |
-
-**EN:** Where a law applies to a product (for example the CRA for a product placed on the EU market commercially), the law prevails over any Strata rule that is weaker, such as a shorter support window.
-**UK:** Якщо до продукту застосовується закон (наприклад, CRA для продукту, який комерційно виводять на ринок ЄС), закон має перевагу над будь-яким слабшим правилом Strata, наприклад коротшим вікном підтримки.
-
-External certifications are a separate track; `AUDIT:…` labels stay honest.
-
----
-
-## 11. Release Definition of Done / Чекліст релізу
-
-- [ ] PSB class assigned; labels updated on README/site  
-- [ ] Crypto per §2; no deprecated primitives on new paths  
-- [ ] SHA256SUMS + signature + (where possible) attestation + SBOM  
-- [ ] Verify guide works on a clean machine  
-- [ ] Fail-closed behavior covered by test or written protocol  
-- [ ] No new telemetry without opt-in  
-- [ ] Limits / audit status updated  
-- [ ] security.txt / disclosure contacts valid  
-- [ ] Product page / docs do not lie about version or capabilities  
-- [ ] Version identical in tag, title, file names, package metadata, `--version`, About, README and product page; channel and status word match; Stable gate ticked, or the release is clearly a pre-release (§14)  
-- [ ] Supported-versions table and end-of-life dates current; release notes list every security fix with an identifier (§14)  
-
----
-
-## 12. Exceptions / Винятки
-
-**EN:** Temporary deviations only in writing (issue/ADR): what, why, until when, compensating control. An exception without an expiry date is a brand violation.  
-**UK:** Тимчасові відхилення — лише письмово: що, чому, до якої дати, компенсаційний контроль. Виняток без дати згоряння = порушення бренду.
-
----
-
-## 13. Ownership / Власність
-
-| Role | Responsibility |
-|---|---|
-| **PSB Owner** | Founder / Head of Lab — standard changes |
-| **Product lead** | Class, labels, checklist on each release |
-| **Release engineer** | Signatures, SBOM, attestations in CI |
-
-Strata changes are versioned (1.1, 1.2…). Tightening that breaks existing majors gets a grace period. The numbering rules and the grace period are in `STRATA-VERSIONS.md` §13; every version is listed in §16.
-
----
-
-## 14. Versions and releases / Версії та релізи (Strata 1.1)
-
-**EN:** A version number is a claim (P3). Full rules, templates and checklists: **`STRATA-VERSIONS.md`**.  
-**UK:** Номер версії це твердження (P3). Повні правила, шаблони й чеклісти: **`STRATA-VERSIONS.md`**.
-
-| Topic / Тема | Rule in short / Правило коротко | Details |
-|---|---|---|
-| Numbers / Номери | SemVer 2.0.0; tags `vX.Y.Z`, `-alpha.N`, `-beta.N`, `-rc.N`; one truth, shown everywhere / SemVer 2.0.0; одна правда в усіх місцях | VERSIONING §1 |
-| Channels / Канали | Dev, Beta, RC, Stable, Early; stable users never get a pre-release / стабільні користувачі ніколи не отримують pre-release | §2 |
-| Stable gate / Гейт | Stable means artifacts verify, formats frozen, no open Critical or High, an RC soaked / Stable: артефакти перевіряються, формати заморожені, немає відкритих Critical чи High, RC пройшов випробування | §3 |
-| Process / Процес | Scope, freeze, pre-release, soak, gate, publish by CI, announce, watch 72 h / Scope, freeze, pre-release, soak, gate, публікація CI, анонс, нагляд 72 год | §4 |
-| Notes / Нотатки | Dated; every security fix named with an identifier; no silent fixes / з датою; кожне виправлення безпеки з ідентифікатором; без тихих виправлень | §5 |
-| Support / Підтримка | Latest MINOR full; previous MINOR 90 days; previous MAJOR 6 months (class A 12); severity targets / останній MINOR повна; попередній MINOR 90 днів; попередній MAJOR 6 місяців (клас A 12); цілі за серйозністю | §6 |
-| Updates / Оновлення | Signed channel, fail closed, no telemetry, rollback needs an explicit action / підписаний канал, fail closed, без телеметрії, відкат лише за явною дією | §7 |
-| Formats / Формати | Versioned, auto-migrated with backup, downgrade stated / версіоновані, автоміграція з резервною копією, пониження оголошено | §8 |
-| End of life / Кінець підтримки | Deprecate for a cycle or 90 days; EOL published; old releases stay, marked / застарівання на цикл або 90 днів; EOL оголошено; старі релізи лишаються з позначкою | §9 |
-| Withdrawal / Відкликання | Never delete or replace; withdraw with notice, advisory, replacement; key compromise procedure / не видаляти й не підміняти; відкликати з приміткою, advisory і заміною; процедура компрометації ключа | §10 |
-| Labels / Мітки | `EARLY` `BETA` `RC` `STABLE` `SUPPORTED-UNTIL` `EOL` `WITHDRAWN`, checked by CI / перевіряються CI | §11 |
-| Pages / Сторінки | Show only what is published; unreleased work is not described as shipped / лише опубліковане; незавершена робота не описується як випущена | §12 |
-| PSB versions / Версії PSB | MAJOR, MINOR, PATCH of the standard; grace period for tightening / MAJOR, MINOR, PATCH стандарту; пільговий період для посилень | §13 |
-
----
-
-## Addenda (stubs) / Додатки (заготовки)
-
-### A — Key Custody (class A)
-Vault format versioning · memory zeroization · Tor/kill-switch defaults · no account/KYC by default · signing path isolated from network.
-
-### E — Tenant Isolation (class E)
-AuthZ tests per tenant · encryption ownership · admin audit trail · subprocessors · data residency.
-
----
-
----
-
-## 15. Claiming Strata / Як заявляти відповідність Strata
-
-| Rule / Правило | EN | UK |
-|---|---|---|
-| The words | MUST, SHOULD and MAY are used as in RFC 2119 and RFC 8174. A MUST not met means the product may not wear the label; a SHOULD not met is a written exception (§12) with an end date. | MUST, SHOULD і MAY вживаються як у RFC 2119 та RFC 8174. Невиконаний MUST означає, що продукт не може нести мітку; невиконаний SHOULD це письмовий виняток (§12) з датою завершення. |
-| The claim | “Built to Strata 1.1, class B, self-assessed on 2026-12-10”, linked to the product's own assessment. Version, class and date are always given. | «Built to Strata 1.1, class B, self-assessed on 2026-12-10» з посиланням на власну оцінку продукту. Версія, клас і дата вказуються завжди. |
-| Self-assessed or audited | A claim is self-assessed unless an independent party checked it. Only then may it say “audited against Strata 1.1 by …”, with the report linked and `AUDIT:YYYY` set. | Заява вважається самооцінкою, якщо її не перевірила незалежна сторона. Лише тоді можна писати «audited against Strata 1.1 by …» з посиланням на звіт і міткою `AUDIT:YYYY`. |
-| Every label is checkable | Each label links to the file, test or command that proves it. A label whose proof fails is removed, not explained. | Кожна мітка веде до файлу, тесту чи команди, що її доводять. Мітка, чий доказ не підтвердився, знімається, а не пояснюється. |
-| Older versions | A product moves to a new Strata version at its next MINOR or MAJOR release; until then its claim names the version it was assessed against. | Продукт переходить на нову версію Strata з наступним MINOR чи MAJOR; доти заява називає версію, за якою його оцінено. |
-| Audits | Independent audits and audits on request use this standard and say which version and class they checked (https://altumptic.com/audits, ALT-118). | Незалежні аудити й аудити на запит виконуються за цим стандартом і вказують, яку версію й клас перевіряли. |
-
----
-
-## 16. Versions of Strata / Версії Strata
-
-| Version | Date | Changes / Зміни |
-|---|---|---|
-| 1.0 | 11 November 2026 | First public version: principles P1 to P6, classes A to E, release artefacts, cryptography, labels (ALT-65). / Перша публічна версія. |
-| 1.1 | 10 December 2026 | Named Strata (ALT-119). Versions and releases (§14, `STRATA-VERSIONS.md`). Crosswalk to general standards (§10). Rules for claiming Strata (§15). Final, approved by the owner (ALT-122). / Назва Strata, версії й релізи, відповідність загальним стандартам, правила заявлення; остаточна. |
-
-*End of Strata 1.1. / Кінець Strata 1.1.*
+| **1.0** | 11 November 2026 | First public version: principles P1–P6, classes A–E, release artefacts, cryptography, labels (ALT-65). |
+| **1.1** | 10 December 2026 | Named Strata (ALT-119); added `STRATA-VERSIONS.md`, crosswalk, claim rules (ALT-122). In force until **31 December 2026** ([`STRATA-1.1.md`](STRATA-1.1.md)). |
+| **1.2** | Adopted 25 December 2026 · **in force 1 January 2027** | Unified, self-contained **45-rule structure** across 10 domains: single-parent organisation (`ORG-1`–`ORG-4`), immutable & isolated builds (`REL-8`, `REL-9`), urgent release exception without pre-release (`REL-5`), passkeys (`SUP-3`), 7-day dependency wait (`DEP-2`), post-quantum key exchange & inventory (`CRY-2`, `CRY-3`), web/API/architecture (`ARC-1`–`ARC-3`), AI guardrails (`AI-1`, `AI-2`), 72 h ack & 24 h active-exploitation warning (`VUL-1`, `VUL-5`), continuity (`CON-1`, `CON-2`), and dated 90-day `MUST` exceptions (`DOC-4`). |
+
+*End of Strata 1.2. / Кінець Strata 1.2.*

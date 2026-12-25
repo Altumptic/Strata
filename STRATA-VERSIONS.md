@@ -1,7 +1,7 @@
 # Strata (Altumptic PSB): Versions and releases / Версії та релізи
 
-**Strata version:** 1.1 · **Status:** final, in force from 10 December 2026, approved by the owner (§13 of `STRATA.md`)  
-**Статус:** остаточна, чинна з 10 грудня 2026, затверджена власником (§13 у `STRATA.md`)  
+**Strata version:** 1.2 · **Status:** final, adopted 25 December 2026, in force from 1 January 2027 (Strata 1.1 remains in force until 31 December 2026), approved by the owner (§13 of `STRATA.md`)  
+**Статус:** остаточна, прийнята 25 грудня 2026, набуває чинності з 1 січня 2027 (Strata 1.1 чинна до 31 грудня 2026), затверджена власником (§13 у `STRATA.md`)  
 **Applies to / Застосування:** every release of every product that carries a PSB class (A to E).  
 **Extends / Розширює:** PSB §3 Release authenticity, PSB §4.2 Safe degradation, PSB §5.2 Desktop and mobile, PSB §7 SDLC, PSB §8 Disclosure, PSB §11 Release Definition of Done, PSB §13 Ownership.  
 **Section numbers / Номери розділів:** `PSB §N` is a section of `STRATA.md`; a plain `§N` is a section of this document. / `PSB §N` це розділ `STRATA.md`; проста `§N` це розділ цього документа.
@@ -125,7 +125,7 @@ A release is *Stable* only if every item is true on the day it is published.
 | MAJOR | 14 days | 14 днів |
 | MINOR | 7 days | 7 днів |
 | PATCH | 24 hours | 24 години |
-| Security hotfix | no minimum; the release notes say it shipped without soak, and why | без мінімуму; нотатки прямо кажуть, що реліз вийшов без випробування, і чому |
+| Security or critical outage / data-loss hotfix | no minimum (may skip pre-release / RC); the release notes say why it shipped without soak, what was tested instead, and all release artefacts (`REL-1` to `REL-3`) still verify | без мінімуму (може вийти без pre-release / RC); нотатки прямо кажуть, чому вийшло без випробування, що перевірено замість цього, а всі артефакти релізу (`REL-1`–`REL-3`) перевіряються |
 
 ### 4.3 Rules of the pipeline / Правила конвеєра
 
@@ -320,7 +320,7 @@ These extend the brand labels in §3.3 of `STRATA.md`.
 
 ---
 
-## 13. Versions of PSB itself / Версії самого PSB
+## 13. Versions of Strata (PSB) itself / Версії самого Strata (PSB)
 
 | Number | Raised when (EN) | Піднімається, коли (UK) |
 |---|---|---|
